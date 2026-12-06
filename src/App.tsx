@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { InfoPage } from './components/InfoPage';
 import { PlanPage } from './components/PlanPage';
 import { PlansPage } from './components/PlansPage';
+import type { FitSummary } from './lib/fit';
 import { ProductsPage } from './components/ProductsPage';
 import { ProfilePage } from './components/ProfilePage';
 import { load, save } from './lib/storage';
@@ -23,6 +24,8 @@ export default function App() {
     save('page', p);
     window.scrollTo({ top: 0 });
   };
+  // Zusammenfassung der zuletzt importierten FIT-Datei – liegt hier, damit ein Import auf „Pläne“ in „Planen“ sichtbar bleibt
+  const [fitInfo, setFitInfo] = useState<FitSummary | null>(null);
 
   return (
     <div className="app">
@@ -40,8 +43,19 @@ export default function App() {
         </nav>
       </header>
       <main>
-        {page === 'plan' && <PlanPage onGoto={setPage} />}
-        {page === 'plans' && <PlansPage onOpen={() => setPage('plan')} />}
+        {page === 'plan' && <PlanPage onGoto={setPage} fitInfo={fitInfo} setFitInfo={setFitInfo} />}
+        {page === 'plans' && (
+          <PlansPage
+            onOpen={() => {
+              setFitInfo(null);
+              setPage('plan');
+            }}
+            onFitImported={(f) => {
+              setFitInfo(f);
+              setPage('plan');
+            }}
+          />
+        )}
         {page === 'products' && <ProductsPage />}
         {page === 'profile' && <ProfilePage />}
         {page === 'info' && <InfoPage />}

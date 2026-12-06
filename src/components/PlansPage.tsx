@@ -1,12 +1,16 @@
 import { activeSegments, fmtDuration, fmtNum, goalLabel, typeLabel } from '../lib/calc';
+import type { FitSummary } from '../lib/fit';
+import { useFitImport } from '../lib/fitImport';
 import { defaultSession, migrateSession, usePersistent } from '../lib/storage';
 import type { SavedPlan, SessionInput } from '../lib/types';
+import { FitDropZone } from './FitDropZone';
 import { Card, Icon } from './ui';
 
-export function PlansPage({ onOpen }: { onOpen: () => void }) {
+export function PlansPage({ onOpen, onFitImported }: { onOpen: () => void; onFitImported: (f: FitSummary) => void }) {
   const [plans, setPlans] = usePersistent<SavedPlan[]>('plans', []);
   const [, setDraft] = usePersistent<SessionInput>('draft', defaultSession());
   const [, setLocked] = usePersistent<boolean>('draftLocked', false);
+  const fit = useFitImport(onFitImported);
 
   return (
     <div className="page">
@@ -14,6 +18,10 @@ export function PlansPage({ onOpen }: { onOpen: () => void }) {
         <h1>Gespeicherte Pläne</h1>
         <p>Einheiten, die du gespeichert hast. Öffnen lädt sie in die Planung – das Wetter wird dann neu abgerufen.</p>
       </div>
+      <Card title="FIT-Datei importieren" icon={Icon.file}>
+        <FitDropZone onFile={fit.importFit} busy={fit.busy} />
+        {fit.error && <div className="note warn">{fit.error}</div>}
+      </Card>
       {plans.length === 0 ? (
         <Card>
           <p className="muted">Noch keine Pläne gespeichert. In der Planung unten auf „Plan speichern“ klicken.</p>

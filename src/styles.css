@@ -783,6 +783,68 @@ tr:last-child td {
   font-size: 12px;
 }
 
+/* ---------- FIT Drag & Drop */
+.fit-drop {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 22px 20px;
+  border: 2px dashed var(--corvette);
+  border-radius: 12px;
+  background: var(--carb-bg);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+.fit-drop:hover {
+  background: rgba(251, 215, 167, 0.2);
+}
+.fit-drop:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(251, 215, 167, 0.35);
+}
+.fit-drop.over {
+  border-style: solid;
+  background: rgba(251, 215, 167, 0.28);
+  box-shadow: 0 0 0 4px rgba(251, 215, 167, 0.18);
+}
+.fit-drop.busy {
+  cursor: progress;
+  opacity: 0.7;
+}
+.fit-drop-icon {
+  color: var(--corvette);
+  flex: none;
+}
+.fit-drop-icon svg {
+  width: 34px;
+  height: 34px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.fit-drop-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+.fit-drop-text b {
+  color: var(--corvette);
+}
+.fit-drop-btn {
+  flex: none;
+  pointer-events: none;
+}
+@media (max-width: 560px) {
+  .fit-drop {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
 /* ---------- Ergebnis */
 .result {
   display: flex;

@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { computePlan, estimateTotalMin, fmtDuration, fmtNum, glycogenState, type SegmentResult } from '../lib/calc';
 import type { FitSummary } from '../lib/fit';
+import { useFitImport } from '../lib/fitImport';
 import { DEFAULT_PROFILE, defaultSession, EXAMPLE_PRODUCTS, migrateSession, uid, usePersistent } from '../lib/storage';
 import type { Goal, IntensityMode, PriorCarbs, PriorLoad, Product, Profile, SavedPlan, SegmentInput, SessionInput, SessionType, TimeMode, Zones } from '../lib/types';
 import { forecastCovers, summarize, useForecast, weatherText } from '../lib/weather';
@@ -11,7 +12,15 @@ import { Card, Field, Fieldset, Icon, NumField, NumInput, PaceInput, Segmented, 
 
 type SegKey = 'bike' | 'run';
 
-export function PlanPage({ onGoto }: { onGoto: (page: 'profile' | 'products') => void }) {
+export function PlanPage({
+  onGoto,
+  fitInfo,
+  setFitInfo,
+}: {
+  onGoto: (page: 'profile' | 'products') => void;
+  fitInfo: FitSummary | null;
+  setFitInfo: (f: FitSummary | null) => void;
+}) {
   const [profile] = usePersistent<Profile>('profile', DEFAULT_PROFILE);
   const [products] = usePersistent<Product[]>('products', EXAMPLE_PRODUCTS);
   const [rawDraft, setRawDraft] = usePersistent<SessionInput>('draft', defaultSession());
@@ -20,8 +29,7 @@ export function PlanPage({ onGoto }: { onGoto: (page: 'profile' | 'products') =>
   const [, setPlans] = usePersistent<SavedPlan[]>('plans', []);
   const [locked, setLocked] = usePersistent<boolean>('draftLocked', false);
   const wx = useForecast();
-  const [fitInfo, setFitInfo] = useState<FitSummary | null>(null);
-  const [fitError, setFitError] = useState('');
+  const fit = useFitImport(setFitInfo);
   const [savedMsg, setSavedMsg] = useState('');
   const fileRef = useRef<HTMLInputElement>(null);
 
@@ -37,17 +45,7 @@ export function PlanPage({ onGoto }: { onGoto: (page: 'profile' | 'products') =>
   const covered = forecastCovers(s, wx.forecast);
 
   async function onFit(file: File) {
-    setFitError('');
-    try {
-      const { parseFit, applyFit } = await import('../lib/fit');
-      const f = await parseFit(file, profile);
-      setFitInfo(f);
-      setS((x) => applyFit(x, f));
-      setLocked(true);
-    } catch (e) {
-      setFitError((e as Error).message);
-      setFitInfo(null);
-    }
+    if (!(await fit.importFit(file))) setFitInfo(null);
   }
 
   return (
@@ -92,7 +90,7 @@ export function PlanPage({ onGoto }: { onGoto: (page: 'profile' | 'products') =>
               </>
             }
           >
-            {fitError && <div className="note warn">{fitError}</div>}
+            {fit.error && <div className="note warn">{fit.error}</div>}
             {fitInfo && <FitInfo f={fitInfo} onClose={() => setFitInfo(null)} />}
             <Fieldset disabled={locked}>
             <div className="fields">
