@@ -1670,3 +1670,89 @@ tr.ev-refill td {
   flex-direction: column;
   gap: 2px;
 }
+
+/* ---------- Das ist Neu */
+.whats-new-btn {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--bermuda) 45%, var(--border));
+  background: transparent;
+  color: var(--bermuda);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.whats-new-btn:hover,
+.whats-new-btn.on {
+  background: var(--surface-2);
+}
+.whats-new-btn svg,
+.update-dialog h2 svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+.whats-new-page .card-actions {
+  align-items: center;
+}
+.release-current {
+  border-color: color-mix(in srgb, var(--bermuda) 45%, var(--border));
+}
+.update-dialog {
+  width: min(440px, calc(100vw - 32px));
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+}
+.update-dialog::backdrop {
+  background: rgba(4, 14, 18, 0.65);
+  backdrop-filter: blur(2px);
+}
+.update-dialog h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 2px;
+  font-size: 18px;
+}
+.update-dialog > p {
+  margin: 0 0 12px;
+}
+.update-dialog-block + .update-dialog-block {
+  margin-top: 12px;
+}
+.update-dialog-version {
+  font-weight: 600;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+.update-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 18px;
+}
+@media (max-width: 560px) {
+  .topbar {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+  .topbar nav {
+    order: 3;
+    flex-basis: 100%;
+  }
+}

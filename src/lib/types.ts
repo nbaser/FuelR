@@ -110,6 +110,12 @@ export interface SessionInput {
   manualHumidity: number;
 }
 
+/**
+ * Sperre des Planungsentwurfs: false = frei, 'fit' = Werte aus FIT-Datei (Verpflegung bleibt frei),
+ * true = gespeicherter Plan geöffnet (alles gesperrt; true statt 'plan', damit ältere gespeicherte Stände gültig bleiben)
+ */
+export type DraftLock = boolean | 'fit';
+
 export interface SavedPlan {
   id: string;
   savedAt: string;

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { FitSummary } from './fit';
 import { DEFAULT_PROFILE, defaultSession, migrateSession, usePersistent } from './storage';
-import type { Profile, SessionInput } from './types';
+import type { DraftLock, Profile, SessionInput } from './types';
 
 /** true, wenn der Dateiname nach einer FIT-Datei aussieht */
 export function isFitFile(file: File): boolean {
@@ -9,13 +9,13 @@ export function isFitFile(file: File): boolean {
 }
 
 /**
- * Liest eine FIT-Datei ein, übernimmt die Werte in den Planungsentwurf und sperrt die Eingabefelder.
+ * Liest eine FIT-Datei ein, übernimmt die Werte in den Planungsentwurf und sperrt die Eingabefelder (außer der Verpflegung).
  * Wird von „Planen“ (Datei-Button) und „Pläne“ (Drag & Drop / Dateiauswahl) gemeinsam genutzt.
  */
 export function useFitImport(onImported?: (f: FitSummary) => void) {
   const [profile] = usePersistent<Profile>('profile', DEFAULT_PROFILE);
   const [, setDraft] = usePersistent<SessionInput>('draft', defaultSession());
-  const [, setLocked] = usePersistent<boolean>('draftLocked', false);
+  const [, setLocked] = usePersistent<DraftLock>('draftLocked', false);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -30,7 +30,7 @@ export function useFitImport(onImported?: (f: FitSummary) => void) {
       const { parseFit, applyFit } = await import('./fit');
       const f = await parseFit(file, profile);
       setDraft((x) => applyFit(migrateSession(x), f));
-      setLocked(true);
+      setLocked('fit');
       onImported?.(f);
       return f;
     } catch (e) {

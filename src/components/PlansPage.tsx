@@ -2,14 +2,14 @@ import { activeSegments, fmtDuration, fmtNum, goalLabel, typeLabel } from '../li
 import type { FitSummary } from '../lib/fit';
 import { useFitImport } from '../lib/fitImport';
 import { defaultSession, migrateSession, usePersistent } from '../lib/storage';
-import type { SavedPlan, SessionInput } from '../lib/types';
+import type { DraftLock, SavedPlan, SessionInput } from '../lib/types';
 import { FitDropZone } from './FitDropZone';
 import { Card, Icon } from './ui';
 
 export function PlansPage({ onOpen, onFitImported }: { onOpen: () => void; onFitImported: (f: FitSummary) => void }) {
   const [plans, setPlans] = usePersistent<SavedPlan[]>('plans', []);
   const [, setDraft] = usePersistent<SessionInput>('draft', defaultSession());
-  const [, setLocked] = usePersistent<boolean>('draftLocked', false);
+  const [, setLocked] = usePersistent<DraftLock>('draftLocked', false);
   const fit = useFitImport(onFitImported);
 
   return (

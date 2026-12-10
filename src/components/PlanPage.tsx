@@ -3,7 +3,7 @@ import { computePlan, estimateTotalMin, fmtDuration, fmtNum, glycogenState, type
 import type { FitSummary } from '../lib/fit';
 import { useFitImport } from '../lib/fitImport';
 import { DEFAULT_PROFILE, defaultSession, EXAMPLE_PRODUCTS, migrateSession, uid, usePersistent } from '../lib/storage';
-import type { Goal, IntensityMode, PriorCarbs, PriorLoad, Product, Profile, SavedPlan, SegmentInput, SessionInput, SessionType, TimeMode, Zones } from '../lib/types';
+import type { DraftLock, Goal, IntensityMode, PriorCarbs, PriorLoad, Product, Profile, SavedPlan, SegmentInput, SessionInput, SessionType, TimeMode, Zones } from '../lib/types';
 import { forecastCovers, summarize, useForecast, weatherText } from '../lib/weather';
 import { fmtPace, ZONE_NAMES } from '../lib/zones';
 import { PlanResultView } from './PlanResult';
@@ -27,7 +27,8 @@ export function PlanPage({
   const s = useMemo(() => migrateSession(rawDraft), [rawDraft]);
   const setS = (fn: (x: SessionInput) => SessionInput) => setRawDraft((x) => fn(migrateSession(x)));
   const [, setPlans] = usePersistent<SavedPlan[]>('plans', []);
-  const [locked, setLocked] = usePersistent<boolean>('draftLocked', false);
+  const [lock, setLocked] = usePersistent<DraftLock>('draftLocked', false);
+  const locked = !!lock;
   const wx = useForecast();
   const fit = useFitImport(setFitInfo);
   const [savedMsg, setSavedMsg] = useState('');
@@ -62,7 +63,11 @@ export function PlanPage({
       {locked && (
         <div className="banner">
           {Icon.info}
-          <span>Werte aus einer FIT-Datei oder einem gespeicherten Plan übernommen – Eingabefelder sind gesperrt, bis du auf „Neu beginnen“ klickst.</span>
+          <span>
+            {lock === 'fit'
+              ? 'Werte aus einer FIT-Datei übernommen – die Eingabefelder sind gesperrt, bis du auf „Neu beginnen“ klickst. Die Verpflegung kannst du weiterhin anpassen.'
+              : 'Werte aus einem gespeicherten Plan übernommen – Eingabefelder sind gesperrt, bis du auf „Neu beginnen“ klickst.'}
+          </span>
         </div>
       )}
 
@@ -228,7 +233,7 @@ export function PlanPage({
           </Card>
 
           {segKeys.map((k) => (
-            <FuelCard key={k} seg={s[k]} r={segResult(k)} products={products} brick={s.type === 'brick'} locked={locked} onChange={(patch) => setSeg(k, patch)} onManage={() => onGoto('products')} />
+            <FuelCard key={k} seg={s[k]} r={segResult(k)} products={products} brick={s.type === 'brick'} locked={lock === true} onChange={(patch) => setSeg(k, patch)} onManage={() => onGoto('products')} />
           ))}
 
           <div className="row-actions">
