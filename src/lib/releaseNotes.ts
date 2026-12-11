@@ -13,6 +13,14 @@ export interface ReleaseNote {
 /** Neueste Version zuerst. Bei jedem Release oben einen Eintrag ergänzen. */
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: '1.5.1',
+    date: '2026-12-11',
+    items: [
+      'Der KH-Donut zeigt mit einem weißen Marker, wie viele Kohlenhydrate pro Stunde deine geplante Verpflegung liefert.',
+      'Der Marker für den Bedarf ist jetzt grün. So siehst du auf einen Blick, ob deine Verpflegung reicht.',
+    ],
+  },
+  {
     version: '1.5.0',
     date: '2026-12-10',
     items: [

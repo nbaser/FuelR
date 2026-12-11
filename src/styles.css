@@ -6,6 +6,7 @@
   --bermuda: #7dd8c3;
   --corvette: #fbd7a7;
   --froly: #f76e6e;
+  --need: #9be37f;
 
   --bg: #091a20;
   --surface: #0f262e;
@@ -1355,6 +1356,11 @@ tr.ev-refill td {
   stroke: var(--corvette);
 }
 .d-target {
+  stroke: var(--need);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.d-have {
   stroke: #ffffff;
   stroke-width: 2.5;
   stroke-linecap: round;

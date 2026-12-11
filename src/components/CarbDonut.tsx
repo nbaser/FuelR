@@ -2,7 +2,8 @@ const MAX = 120;
 
 /**
  * Kreisdiagramm KH g/h (Skala 0–120 g/h).
- * Bögen: Iso (Bermuda) + Gels/Riegel (Corvette). Markierungen: Ziel (weiß), Verträglichkeit (Froly).
+ * Bögen: Iso (Bermuda) + Gels/Riegel (Corvette).
+ * Markierungen: Bedarf/Ziel (grün), geplante Verpflegung (weiß), Verträglichkeit (Froly).
  */
 export function CarbDonut({ target, drink, feed, tolerance, need }: { target: number; drink: number; feed: number; tolerance: number; need: number }) {
   const R = 52,
@@ -24,10 +25,11 @@ export function CarbDonut({ target, drink, feed, tolerance, need }: { target: nu
     );
   };
   const over = need > tolerance;
+  const planned = drink + feed;
 
   return (
     <div className={`donut ${over ? 'over' : ''}`}>
-      <svg viewBox="0 0 120 120" role="img" aria-label={`Ziel ${target} g Kohlenhydrate pro Stunde, geplant ${drink + feed} g`}>
+      <svg viewBox="0 0 120 120" role="img" aria-label={`Ziel ${target} g Kohlenhydrate pro Stunde, geplant ${planned} g`}>
         <circle cx="60" cy="60" r={R} className="d-track" />
         {[30, 60, 90].map((g) => {
           const [x, y] = point(g, R);
@@ -36,6 +38,7 @@ export function CarbDonut({ target, drink, feed, tolerance, need }: { target: nu
         {dLen > 0 && <circle cx="60" cy="60" r={R} className="d-drink" strokeDasharray={`${dLen} ${C}`} transform="rotate(-90 60 60)" />}
         {fLen > 0 && <circle cx="60" cy="60" r={R} className="d-feed" strokeDasharray={`${fLen} ${C}`} strokeDashoffset={-dLen} transform="rotate(-90 60 60)" />}
         {tolerance < MAX && tick(tolerance, 'd-tol', `Verträglichkeit ${tolerance} g/h`)}
+        {planned > 0 && tick(planned, 'd-have', `Verpflegung ${planned} g/h`)}
         {target > 0 && tick(target, 'd-target', `Ziel ${target} g/h`)}
         <text x="60" y="58" textAnchor="middle" className="d-value">
           {target}
