@@ -9,7 +9,7 @@ export function isFitFile(file: File): boolean {
 }
 
 /**
- * Liest eine FIT-Datei ein, übernimmt die Werte in den Planungsentwurf und sperrt die Eingabefelder (außer der Verpflegung).
+ * Liest eine FIT-Datei ein, übernimmt die Werte in den Planungsentwurf und sperrt die übernommenen Felder (Start, Strecke, Zeit, Intensität, Wetter).
  * Wird von „Planen“ (Datei-Button) und „Pläne“ (Drag & Drop / Dateiauswahl) gemeinsam genutzt.
  */
 export function useFitImport(onImported?: (f: FitSummary) => void) {

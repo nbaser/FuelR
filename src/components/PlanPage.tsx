@@ -64,9 +64,7 @@ export function PlanPage({
         <div className="banner">
           {Icon.info}
           <span>
-            {lock === 'fit'
-              ? 'Werte aus einer FIT-Datei übernommen – die Eingabefelder sind gesperrt, bis du auf „Neu beginnen“ klickst. Die Verpflegung kannst du weiterhin anpassen.'
-              : 'Werte aus einem gespeicherten Plan übernommen – Eingabefelder sind gesperrt, bis du auf „Neu beginnen“ klickst.'}
+            Werte aus {lock === 'fit' ? 'einer FIT-Datei' : 'einem gespeicherten Plan'} übernommen – Start, Strecke, Zeit, Intensität und Wetter sind gesperrt, bis du auf „Neu beginnen“ klickst. Alles andere kannst du weiterhin anpassen.
           </span>
         </div>
       )}
@@ -97,7 +95,6 @@ export function PlanPage({
           >
             {fit.error && <div className="note warn">{fit.error}</div>}
             {fitInfo && <FitInfo f={fitInfo} onClose={() => setFitInfo(null)} />}
-            <Fieldset disabled={locked}>
             <div className="fields">
               <Field label="Titel" wide>
                 <input value={s.title} placeholder="z. B. Lange Ausfahrt Taunus" onChange={(e) => set({ title: e.target.value })} />
@@ -113,10 +110,16 @@ export function PlanPage({
                   ]}
                 />
               </Field>
-              <Field label="Start">
-                <input type="datetime-local" value={s.start} onChange={(e) => e.target.value && set({ start: e.target.value })} />
-              </Field>
-              {s.type === 'brick' && <NumField label="Wechsel (T2)" unit="min" value={s.transitionMin} min={0} max={30} onChange={(v) => set({ transitionMin: v ?? 0 })} />}
+            </div>
+            <Fieldset disabled={locked}>
+              <div className="fields">
+                <Field label="Start">
+                  <input type="datetime-local" value={s.start} onChange={(e) => e.target.value && set({ start: e.target.value })} />
+                </Field>
+                {s.type === 'brick' && <NumField label="Wechsel (T2)" unit="min" value={s.transitionMin} min={0} max={30} onChange={(v) => set({ transitionMin: v ?? 0 })} />}
+              </div>
+            </Fieldset>
+            <div className="fields">
               <Field label="Ziel der Einheit" wide>
                 <Segmented<Goal>
                   value={s.goal}
@@ -156,7 +159,6 @@ export function PlanPage({
               <Toggle checked={s.caffeine} onChange={(caffeine) => set({ caffeine })} label="Koffein nutzen" />
               <Toggle checked={s.nextSessionWithin24h} onChange={(nextSessionWithin24h) => set({ nextSessionWithin24h })} label="Nächste Einheit innerhalb von 24 h" hint="Schnellere Glykogen-Auffüllung" />
             </div>
-            </Fieldset>
           </Card>
 
           {segKeys.map((k) => (
@@ -233,7 +235,7 @@ export function PlanPage({
           </Card>
 
           {segKeys.map((k) => (
-            <FuelCard key={k} seg={s[k]} r={segResult(k)} products={products} brick={s.type === 'brick'} locked={lock === true} onChange={(patch) => setSeg(k, patch)} onManage={() => onGoto('products')} />
+            <FuelCard key={k} seg={s[k]} r={segResult(k)} products={products} brick={s.type === 'brick'} onChange={(patch) => setSeg(k, patch)} onManage={() => onGoto('products')} />
           ))}
 
           <div className="row-actions">
@@ -506,7 +508,6 @@ function FuelCard({
   r,
   products,
   brick,
-  locked,
   onChange,
   onManage,
 }: {
@@ -514,7 +515,6 @@ function FuelCard({
   r: SegmentResult;
   products: Product[];
   brick: boolean;
-  locked: boolean;
   onChange: (p: Partial<SegmentInput>) => void;
   onManage: () => void;
 }) {
@@ -553,7 +553,6 @@ function FuelCard({
         </button>
       }
     >
-      <Fieldset disabled={locked}>
       <div className="fields">
         <Field label="Iso-Drink" wide>
           <select value={seg.drinkId ?? ''} onChange={(e) => onChange({ drinkId: e.target.value || undefined, isoBottles: e.target.value && seg.isoBottles === 0 ? 1 : seg.isoBottles })}>
@@ -621,7 +620,6 @@ function FuelCard({
           </div>
         </div>
       )}
-      </Fieldset>
     </Card>
   );
 }

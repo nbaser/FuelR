@@ -13,6 +13,13 @@ export interface ReleaseNote {
 /** Neueste Version zuerst. Bei jedem Release oben einen Eintrag ergänzen. */
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: '1.5.2',
+    date: '2026-12-16',
+    items: [
+      'Fehler behoben: Nach einem FIT-Import oder dem Öffnen eines Plans waren zu viele Felder gesperrt. Titel, Art, Ziel, Belastung, Kohlenhydrate am Vortag, Koffein, „Nächste Einheit innerhalb von 24 h“ und die Verpflegung lassen sich jetzt weiter anpassen.',
+    ],
+  },
+  {
     version: '1.5.1',
     date: '2026-12-11',
     items: [

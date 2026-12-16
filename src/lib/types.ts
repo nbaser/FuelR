@@ -111,8 +111,9 @@ export interface SessionInput {
 }
 
 /**
- * Sperre des Planungsentwurfs: false = frei, 'fit' = Werte aus FIT-Datei (Verpflegung bleibt frei),
- * true = gespeicherter Plan geöffnet (alles gesperrt; true statt 'plan', damit ältere gespeicherte Stände gültig bleiben)
+ * Sperre des Planungsentwurfs: false = frei, 'fit' = Werte aus FIT-Datei, true = gespeicherter Plan geöffnet
+ * (true statt 'plan', damit ältere gespeicherte Stände gültig bleiben). Gesperrt sind in beiden Fällen nur Start,
+ * Wechsel, Strecke/Zeit/Intensität und Wetter; Titel, Art, Ziel, Vorbelastung, Koffein und Verpflegung bleiben frei.
  */
 export type DraftLock = boolean | 'fit';
 
